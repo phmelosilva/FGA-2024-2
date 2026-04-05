@@ -1,0 +1,34 @@
+en:
+  devise:
+    mailer:
+      confirmation_instructions:
+        action: Account confirmation
+        greeting: Hi %{recipient},
+        authorization_briefing:
+          granted: Your documentation was reviewed and approved. You can now freely participate in the platform.
+          rejected: Unfortunatelly, we were not able to validate your identity with the provided documentation. Please try again.
+        instruction: 'To confirm your account and access the platform (if you have already confirmed your account, skip this step), click the link below:'
+        resend_documentation: 'After confirming your account, you can resend the documents to be evaluated again at the following link:'
+        subject: Confirmation instructions
+        acknowledgment: Thanks for joining us!
+        farewell: Best Regards, The Brasil Participativo Team
+    failure:
+      already_authenticated: You are already signed in.
+      inactive: Your account has not been activated yet.
+      invalid: '%{authentication_keys} or password is invalid.'
+      locked: Your account is locked.
+      not_found_in_database: '%{authentication_keys} or password is invalid.'
+      timeout: Your session has expired. Please sign in again to continue.
+      unauthenticated: You need to sign in or sign up before continuing.
+      unconfirmed: You have to confirm your email address before continuing!
+    sessions:
+      already_signed_out: Successfully signed out.
+      new:
+        sign_in: Sign in
+        foreign_login:
+          access: Access for foreigners
+          description: For people who are not naturalized as Brazilians, you need to have your passport on hand to register. If you already have a registration, just click login
+          login: "Foreigners login"
+          sign_up: "Foreigners register"
+      signed_in: Successfully signed in.
+      signed_out: Successfully signed out.

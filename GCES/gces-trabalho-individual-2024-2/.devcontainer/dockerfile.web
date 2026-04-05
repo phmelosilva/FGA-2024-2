@@ -1,0 +1,17 @@
+# Use uma imagem base do Node.js
+FROM node:18-alpine
+
+# Defina o diretório de trabalho
+WORKDIR /app
+
+# Copie os arquivos de dependências
+COPY web/package.json web/package-lock.json ./
+
+# Instale as dependências
+RUN npm install
+
+# Copie o restante do código da aplicação
+COPY web/ .
+
+# Configure o hot reload com Next.js
+CMD ["npm", "run", "dev"]

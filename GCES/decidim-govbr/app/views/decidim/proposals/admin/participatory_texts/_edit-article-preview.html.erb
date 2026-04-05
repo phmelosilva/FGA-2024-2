@@ -1,0 +1,76 @@
+<%= form.hidden_field :deleted, id: "proposal-draft-#{form.index}-deleted" %>
+
+<% unless can_edit %>
+  <span class="is-invalid-label"> <%= t(".edition_blocked") %> </span>
+<% end %>
+
+<div class="grid-x">
+  <div class="cell">
+    <%= form.hidden_field :position, class: "position" %>
+    
+    <% if can_edit %>
+      <%= form.text_field :title, required: true %>
+    <% else %>
+      <%= form.text_field :title, required: true, disabled: "disabled" %>
+      <%= form.hidden_field :title, value: proposal.title %>
+    <% end %>
+  </div>
+</div>
+
+<% if proposal.try(:article?) %>
+  <div class="grid-x">
+    <div class="cell">
+      <% if can_edit %>
+        <%= form.text_area :body, required: true, rows: 5 %>
+      <% else %>
+        <%= form.text_area :body, required: true, rows: 5, disabled: "disabled" %>
+        <%= form.hidden_field :body, value: proposal.body %>
+      <% end %>
+    </div>
+  </div>
+  <div class="grid-x">
+    <% if proposal.try(:image_attachment).try(:attached?) %>
+      <div class="cell">
+        <%= form.label :image_attachment %>
+        <%= image_tag proposal.image_attachment.url %>
+      </div>
+    <% end %>
+    </br>
+    <div class="cell">
+      <%= form.attachment :image_attachment,
+        multiple: false,
+        label: t("decidim.proposals.proposals.edit.add_image"),
+        button_label: t("decidim.proposals.proposals.edit.add_image"),
+        button_edit_label: t("decidim.proposals.proposals.edit.edit_image"),
+        help_i18n_scope: "decidim.forms.file_help.image",
+        extension_allowlist: Decidim::OrganizationSettings.for(current_organization).upload_allowed_file_extensions_image %>
+    </div>
+  </div>
+<% elsif proposal.table? %>
+  <div>
+    <%= form.text_area :body, rows: 5, placeholder: "Adicione o texto da tabela aqui", label: "Tabela via texto", help_text: "Para adicionar tabelas nesse campo apenas copie e cole o conteúdo de uma tabela aqui" %>
+  </div>
+
+  <div>
+    <%= form.upload :attachment_file, optional: true, help: "Após importar o arquivo ele será renderizado no campo de texto" %>
+  </div>
+<% elsif proposal.try(:image?) %>
+  <div class="grid-x">
+    <% if proposal.try(:image_attachment).try(:attached?) %>
+      <div class="cell">
+        <%= form.label :image_attachment %>
+        <%= image_tag proposal.image_attachment.url %>
+      </div>
+    <% end %>
+    <br>
+    <div class="cell">
+      <%= form.attachment :image_attachment,
+        multiple: false,
+        label: t("decidim.proposals.proposals.edit.add_image"),
+        button_label: t("decidim.proposals.proposals.edit.add_image"),
+        button_edit_label: t("decidim.proposals.proposals.edit.edit_image"),
+        help_i18n_scope: "decidim.forms.file_help.image",
+        extension_allowlist: Decidim::OrganizationSettings.for(current_organization).upload_allowed_file_extensions_image %>
+    </div>
+  </div>
+<% end %>

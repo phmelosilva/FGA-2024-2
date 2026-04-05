@@ -1,0 +1,84 @@
+---
+pt-BR:
+  activerecord:
+    models:
+      decidim/homes/home:
+        one: Página Inicial
+        other: Páginas Iniciais
+  decidim:
+    admin_log:
+      home:
+        update: "%{user_name} atualizou a página %{resource_name} em %{space_name}"
+    components:
+      header:
+        name: "Header" 
+      news:
+        name: "Notícias"
+      brazil_map:
+        name: "Mapa do Brasil"
+      call_to_action:
+        name: "Chamada a Ação"
+      carrossel:
+        name: "Carrossel"
+      featured_news:
+        name: "Notícias em Destaque"
+      logos_section:
+        name: "Apoiadores e Organizadores"
+      proposal:
+        name: "Proposta"
+      official_logos:
+        name: "Logos Oficiais"
+        type:
+          cultura: Cultura
+          g20: G20
+      cards:
+        name: "Cards"
+        type:
+          participatory: Cards Participativos
+          description: Cards Descritivos
+          step: Cards de Etapa
+      ej_survey:
+        name: "Enquete EJ"
+      steps:
+        name: "Etapas do processo"
+      participatory_texts:
+        name: "Textos Participativos"
+      homes:
+        name: Página Inicial
+        settings:
+          global:
+            announcement: Anúncio
+          step:
+            announcement: Anúncio
+            header_title: Título do header
+            header_subtitle: Subtítulo do header
+    homes:
+      admin:
+        models:
+          components:
+            body: Corpo
+            banner: Banner
+            digital_stage: Link do componente da Etapa Digital
+            organize_stage: Link para cadastrar uma nova Conferência
+            schedule: Link do componente Conferências
+            common_questions: Link para a página Sobre
+            support_material: href support material
+            statistics: Statistics
+            news: Possui componente Notícias?
+            news_id: ID do componente Notícias
+            organizers: Organizadores
+            meetings_map: Mapa de reuniões
+        homes:
+          edit:
+            save: Atualizar
+            title: Editar página inicial
+          update:
+            invalid: Ocorram erros ao salvar a página inicial.
+            success: Página inicial salva com sucesso.
+      elements:
+        admin:
+          component_label: Componente
+          select_a_component: Selecione um componente
+      home:
+        sub_hero:
+          register_title: Cadastre-se para criar uma conta

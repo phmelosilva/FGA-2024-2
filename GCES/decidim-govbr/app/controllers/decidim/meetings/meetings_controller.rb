@@ -1,0 +1,145 @@
+# frozen_string_literal: true
+require 'date'
+
+module Decidim
+  module Meetings
+    # Exposes the meeting resource so users can view them
+    class MeetingsController < Decidim::Meetings::ApplicationController
+      include FilterResource
+      include Filterable
+      include ComponentFilterable
+      include Flaggable
+      include Withdrawable
+      include FormFactory
+      include Paginable
+
+      helper Decidim::WidgetUrlsHelper
+      helper Decidim::ResourceVersionsHelper
+      helper Decidim::ShortLinkHelper
+      helper_method :meetings, :meeting, :registration, :search
+
+      def handle_success(action, redirect_path)
+        flash[:notice] = I18n.t("meetings.#{action}.success", scope: "decidim")
+        redirect_to redirect_path
+      end
+
+      def handle_invalid(action)
+        flash.now[:alert] = I18n.t("meetings.#{action}.invalid", scope: "decidim")
+        render action: action == :update ? :edit : "new"
+      end
+
+      def new
+        enforce_permission_to :create, :meeting
+        @form = meeting_form.instance
+      end
+
+      def create
+        enforce_permission_to :create, :meeting
+        @form = meeting_form.from_params(params, current_component: current_component)
+
+        CreateMeeting.call(@form) do
+          on(:ok) { handle_success(:create, meeting_path(@meeting)) }
+          on(:invalid) { handle_invalid(:create) }
+        end
+      end
+
+      def index
+        return unless search.result.blank? && params.dig("filter", "date") != %w(past)
+
+        @past_meetings ||= search_with(filter_params.merge(with_any_date: %w(past)))
+
+        if @past_meetings.result.present?
+          params[:filter] ||= {}
+          params[:filter][:with_any_date] = %w(past)
+          @forced_past_meetings = true
+          @search = @past_meetings
+        end
+      end
+
+      def show
+        raise ActionController::RoutingError, "Not Found" unless meeting
+
+        session_token = meeting.answers&.first&.session_token
+        @participants = session_token.present? ? participant(participants_query.participant(session_token)) : nil
+
+        return if meeting.current_user_can_visit_meeting?(current_user)
+
+        flash[:alert] = I18n.t("meeting.not_allowed", scope: "decidim.meetings")
+        redirect_to(ResourceLocatorPresenter.new(meeting).index)
+      end
+
+      def edit
+        enforce_permission_to :update, :meeting, meeting: meeting
+        @form = meeting_form.from_model(meeting)
+      end
+
+      def update
+        enforce_permission_to :update, :meeting, meeting: meeting
+        @form = meeting_form.from_params(params)
+
+        UpdateMeeting.call(@form, current_user, meeting) do
+          on(:ok) { handle_success(:update, Decidim::ResourceLocatorPresenter.new(meeting).path) }
+          on(:invalid) { handle_invalid(:update) }
+        end
+      end
+
+      def withdraw
+        enforce_permission_to :withdraw, :meeting, meeting: meeting
+
+        WithdrawMeeting.call(meeting, current_user) do
+          on(:ok) { handle_success(:withdraw, Decidim::ResourceLocatorPresenter.new(meeting).path) }
+          on(:invalid) { handle_invalid(:withdraw) }
+        end
+      end
+
+      private
+
+      def meeting
+        @meeting ||= Meeting.not_hidden.where(component: current_component).find_by(id: params[:id])
+      end
+
+      def meetings
+        is_past_meetings = params.dig("filter", "with_any_date")&.include?("past")
+
+        subquery = search.result.select("#{Meeting.table_name}.*, CASE WHEN #{Meeting.table_name}.state = 'withdrawn' THEN 1 ELSE 0 END AS withdraw_order")
+
+        @meetings = paginate(
+          subquery.order(
+            Arel.sql("withdraw_order, title #{is_past_meetings ? "DESC" : "ASC"}")
+          )
+        )
+      end
+
+      def registration
+        @registration ||= meeting.registrations.find_by(user: current_user)
+      end
+
+      def search_collection
+        Meeting.where(component: current_component).published.not_hidden.visible_for(current_user).includes(
+          :component,
+          attachments: :file_attachment
+        )
+      end
+
+      def meeting_form
+        form(Decidim::Meetings::MeetingForm)
+      end
+
+      def questionnaire(questionnaire)
+        @questionnaire ||= Decidim::Forms::Questionnaire.find_by(id: questionnaire.id)
+      end
+
+      def participants_query
+        Decidim::Forms::QuestionnaireParticipants.new(questionnaire(meeting.answers.first.questionnaire))
+      end
+
+      def participant(answer)
+        Decidim::Forms::Admin::QuestionnaireParticipantPresenter.new(participant: answer)
+      end
+
+      def participants(query)
+        query.map { |answer| participant(answer) }
+      end
+    end
+  end
+end

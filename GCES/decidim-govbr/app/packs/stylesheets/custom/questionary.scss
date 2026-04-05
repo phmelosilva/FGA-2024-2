@@ -1,0 +1,108 @@
+.form-container {
+  box-shadow: none;
+  border: none;
+  padding: 0;
+
+  .card__content {
+    padding: 0;
+  }
+}
+
+.question-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 1rem;
+  margin-bottom: 1rem;
+
+  &>div {
+    border-bottom: 1px solid #e0e0e0;
+    min-height: 150px;
+  }
+}
+
+.collection-input>label {
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--gray-90);
+}
+
+.questionnaire-step-title {
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-semi-bold);
+  margin-bottom: 1rem;
+  color: var(--gray-90);
+  padding: 0;
+}
+
+.questionnaire-step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.questionary-br-input>input,
+.questionary-br-input>textarea {
+  display: flex;
+  min-height: 63px !important;
+  padding: 0.5rem 1rem !important;
+  align-items: center !important;
+  border-radius: 6px !important;
+  border: none !important;
+  background-color: var(--gray-3) !important;
+  margin: 1rem 0 0 0 !important;
+  -webkit-border-radius: 6px !important;
+  -moz-border-radius: 6px !important;
+  -ms-border-radius: 6px !important;
+  -o-border-radius: 6px !important;
+}
+
+.questionary-br-input>label,
+.questionnaire-step>label {
+  color: var(--blue-warm-vivid-80);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+.answer-questionnaire-public-information>label {
+  color: var(--gray-90);
+  font-size: var(--font-size-16);
+  font-weight: var(--semi-bold);
+}
+
+.tos_agreement_subtitle>label {
+  font-weight: regular;
+}
+
+.tos_agreement_title {
+  color: var(--blue-warm-vivid-80);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-semi-bold);
+  margin: 0;
+}
+
+.add-questionnaire-file {
+  background-color: var(--blue-warm-vivid-70) !important;
+  margin: 0.5rem 0;
+  color: var(--pure-0) !important;
+}
+
+.question-conainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.submit-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.submit-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  align-items: flex-end;
+}

@@ -1,0 +1,37 @@
+<div class="author--inline proposal--show">
+  <%= cell(
+    "decidim/collapsible_list",
+    list,
+    cell_name: cell_name,
+    cell_options: options.merge(has_actions: false),
+    size: size
+    ) %>
+  <div class="proposal__details">
+    <%= context[:proposal_tag] %>
+    <% if actionable? %>
+      <div class="author-data__extra">
+        <% author_cell= cell("decidim/author", model, from: from_context) %>
+        <%= (author_cell.(:date)).gsub(':', 'h') %>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% if actionable? %>
+  <div class="proposal__btn__controls">
+    <% if context[:proposal_publish_link]%>
+      <%= link_to context[:proposal_publish_link],method: :post ,class: "button secondary" do %>
+        <%= t("decidim.components.proposals.actions.publish") %>
+      <% end %>
+    <% else %>
+      <%= author_cell.(:withdraw) %>
+    <% end %>
+    <% if context[:amendable?] && context[:allowed?] %>
+      <%= link_to context[:proposal_edit_link], class: "button secondary hollow" do %>
+        <i class="fas fa-edit"></i>
+        <%= t("decidim.components.proposals.actions.edit_proposal", proposal: translated_attribute(current_component.singular_name).present? ? translated_attribute(current_component.singular_name).downcase : "proposta") %>
+      <% end %>
+    <% else %>
+      <%= context[:ammend_button] %>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,5 @@
+# Ignore the core_apps directory
+core_apps
+
+# Ignore the virtual environment directory
+venv

@@ -1,0 +1,8 @@
+<%= f.fields_for :properties do |participatory_texts_form| %>
+  <%= participatory_texts_form.text_field :title, label: "Título", value: @home_element.properties['title'], placeholder: "Preencha o título da lista de textos participativos" %>
+  <%= participatory_texts_form.text_field :description, label: "Descrição", value: @home_element.properties['description'], placeholder: "Preencha a descrição da lista de textos participativos" %>
+  <%= participatory_texts_form.select :order, 
+    options_for_select([['Mais recente', 'most_recent'], ['Mais antigo', 'oldest']], @home_element.properties['order']),
+    { label: "Ordenar por" },
+    { include_blank: "Escolha a ordem" } %>
+<% end %>

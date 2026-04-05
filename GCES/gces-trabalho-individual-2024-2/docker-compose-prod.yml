@@ -1,0 +1,73 @@
+version: "3.9"
+
+services:
+  # Servidor Nginx
+  nginx:
+    build:
+      context: .
+      dockerfile: .prodcontainer/dockerfile.nginx
+    container_name: nginx
+    depends_on:
+      - frontend
+      - backend
+    volumes:
+      - frontend_build:/usr/share/nginx/html 
+      - ./.prodcontainer/nginx/ssl:/etc/nginx/ssl  # Certificados SSL
+      - ./.prodcontainer/nginx/static:/var/www/static  # Arquivos estáticos
+    ports:
+      - "80:80"  # Redireciona para 443
+      - "443:443"  # HTTPS
+    networks:
+      - app-network
+
+  # Serviço Backend (Django)
+  backend:
+    build:
+      context: .
+      dockerfile: .prodcontainer/dockerfile.api
+    container_name: backend
+    environment:
+      - DATABASE_URL=postgres://prod_user:prod_password@db:5432/prod_db  # URL do banco de dados Postgres
+      - DEBUG=False 
+    depends_on:
+      - db  # O backend depende do banco de dados
+    networks:
+      - app-network
+
+  # Serviço Frontend (Next.js)
+  frontend:
+    build:
+      context: .
+      dockerfile: .prodcontainer/dockerfile.web
+    container_name: frontend
+    depends_on:
+      - backend  # O frontend depende do backend
+    volumes:
+      - frontend_build:/app/build
+    networks:
+      - app-network
+
+  # Serviço Banco de Dados (PostgreSQL)
+  db:
+    image: postgres:13  # Usando uma imagem oficial do PostgreSQL
+    container_name: db
+    environment:
+      POSTGRES_USER: prod_user  # Usuário do banco de dados
+      POSTGRES_PASSWORD: prod_password  # Senha do banco de dados
+      POSTGRES_DB: prod_db  # Nome do banco de dados
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Volume persistente para o banco de dados
+    networks:
+      - app-network
+
+# Redes de comunicação entre os containers
+networks:
+  app-network:
+    driver: bridge
+
+# Volumes persistentes
+volumes:
+  postgres_data:
+    driver: local
+  frontend_build:
+    driver: local

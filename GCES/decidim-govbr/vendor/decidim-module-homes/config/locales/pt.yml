@@ -1,0 +1,45 @@
+---
+pt:
+  activerecord:
+    models:
+      decidim/homes/home:
+        one: Página
+        other: Páginas
+  decidim:
+    admin_log:
+      home:
+        update: "%{user_name} actualizou a página %{resource_name} em %{space_name}"
+    components:
+      homes:
+        name: Página
+        settings:
+          global:
+            announcement: Anúncio
+          step:
+            announcement: Anúncio
+    homes:
+      admin:
+        models:
+          components:
+            body: Corpo
+            banner: Banner
+            digital_stage: Link do componente da Etapa Digital
+            organize_stage: Link para cadastrar uma nova Conferência
+            schedule: Link do componente Conferências
+            common_questions: Link para a página Sobre
+            support_material: href support material
+            statistics: Statistics
+            news: Possui componente Notícias?
+            news_id: ID do componente Notícias
+            organizers: Organizadores
+            meetings_map: Mapa de reuniões
+        homes:
+          edit:
+            save: Atualizar
+            title: Editar página
+          update:
+            invalid: Ocorreu um problema ao guardar a página.
+            success: Pagina guardada com êxito.
+      home:
+        sub_hero:
+          register_title: Registre para criar conta

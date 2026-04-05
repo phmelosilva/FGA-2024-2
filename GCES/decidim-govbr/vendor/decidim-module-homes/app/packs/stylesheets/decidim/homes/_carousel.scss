@@ -1,0 +1,76 @@
+
+.br-carousel-container {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0 15px; 
+
+  .br-carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1200px; 
+
+    .carousel-item img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      aspect-ratio: 16/9; 
+      
+      @media (max-width: 768px) {
+        aspect-ratio: 1/1;
+      }
+    }
+
+    .carousel-button {
+      button {
+        touch-action: manipulation; 
+        padding: 12px;
+        
+        @media (min-width: 769px) {
+          padding: 20px;
+        }
+      }
+
+      i.fas {
+        font-size: var(--carousel-button-icon-size, 1.5rem);
+        color: white;
+        
+        @media (max-width: 768px) {
+          font-size: 1rem;
+        }
+      }
+    }
+
+    .carousel-indicators {
+      bottom: 10px;
+      
+      @media (max-width: 768px) {
+        bottom: 5px;
+        
+        li {
+          width: 8px;
+          height: 8px;
+          margin: 0 4px;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 769px) { // Tablet
+  .br-carousel-container {
+    padding: 0 30px;
+    
+    .br-carousel {
+      .carousel-item img {
+        max-height: 600px;
+      }
+    }
+  }
+}
+
+@media (min-width: 1024px) { // Desktop
+  .br-carousel-container {
+    padding: 0 50px;
+  }
+}

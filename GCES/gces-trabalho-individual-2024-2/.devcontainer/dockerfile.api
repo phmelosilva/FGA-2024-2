@@ -1,0 +1,22 @@
+# Use uma imagem base do Python
+FROM python:3.10-slim
+
+# Configure o ambiente
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Instale dependências do sistema
+RUN apt-get update && apt-get install -y gcc libpq-dev && rm -rf /var/lib/apt/lists/*
+
+# Crie e defina o diretório de trabalho
+WORKDIR /app
+
+# Instale as dependências do Django
+COPY api/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copie o código da aplicação
+COPY api/ .
+
+# Configure o hot reload com o Django
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]

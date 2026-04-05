@@ -1,0 +1,56 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+variables:
+  DOCKER_DRIVER: overlay2
+
+stages:
+  - build
+  - test
+  - lint
+  - deploy
+
+build:
+  stage: build
+  script:
+    - docker-compose -f docker-compose.yml build  
+    - docker-compose -f docker-compose.yml up -d  
+  only:
+    - main
+
+test:
+  stage: test
+  script:
+    - docker-compose -f docker-compose.yml build 
+    - docker-compose -f docker-compose.yml up -d  
+    - docker run --rm backend-ci pytest  
+    - docker run --rm frontend-ci npm test 
+  only:
+    - main
+
+lint:
+  stage: lint
+  script:
+    - docker-compose -f docker-compose.yml build 
+    - docker-compose -f docker-compose.yml up -d  
+    - docker run --rm frontend-ci npm run lint
+  only:
+    - main
+
+deploy:
+  stage: deploy
+  script:
+    - echo "Iniciando o deploy contínuo"
+    - echo "$CI_JOB_TOKEN" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE/backend:$CI_COMMIT_REF_NAME
+    - docker pull $CI_REGISTRY_IMAGE/frontend:$CI_COMMIT_REF_NAME
+    - ssh deploy_user@production_server "docker-compose -f /path/to/production/docker-compose.yml down" 
+    - ssh deploy_user@production_server "docker-compose -f /path/to/production/docker-compose.yml up -d"  
+  only:
+    - main
+  environment:
+    name: production
+    url: https://your-production-url.com
+

@@ -1,0 +1,37 @@
+<div class="reveal dc-modal br-cookie-modal" id="dc-modal" role="dialog" data-close-on-click="false" data-close-on-esc="false" aria-modal="true" data-reveal>
+  <div class="br-row">
+    <div class="reveal__header">
+      <div class="br-h1">
+        <%= t("layouts.decidim.data_consent.dialog.Advanced_cookie_settings") %>
+      </div>
+      <div class="entry-text">
+        <a class="br-a" href="https://www.gov.br/pt-br/termos-de-uso" target="_blank"><%= t("layouts.decidim.data_consent.dialog.Cookie_Declaration")%></a>
+        <div class="br-subtitle">
+          <%= t("layouts.decidim.data_consent.dialog.To_improve_your_experience")%>
+        </div>
+      </div> 
+    </div>
+  </div>
+
+  <div class="dc-categories">
+    <% categories.each do |category| %>
+      <%= render(
+            {
+              view: :category,
+              locals: {
+                category: category
+              }
+            }
+          ) %>
+    <% end %>
+  </div>
+
+    <div class="br-cookie-buttons">
+      <button id="dc-modal-reject" class="br-button secondary mr-3" data-close>
+        <%= t("layouts.decidim.data_consent.modal.accept_only_essential") %>
+      </button>
+      <button id="dc-modal-save" class="br-button secondary" data-close>
+        <%= t("layouts.decidim.data_consent.modal.save_settings") %>
+      </button>
+    </div>
+</div>
